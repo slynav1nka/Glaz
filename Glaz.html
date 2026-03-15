@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глаз Бога</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Фоновое свечение - без видимых краев */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200vmax;
+            height: 200vmax;
+            background: radial-gradient(
+                circle,
+                rgba(255, 215, 0, 0.25) 0%,
+                rgba(255, 215, 0, 0.15) 15%,
+                rgba(255, 215, 0, 0.08) 30%,
+                rgba(255, 215, 0, 0.03) 50%,
+                transparent 100%
+            );
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            gap: 0;
+        }
+        
+        .top-text {
+            color: #FFD700;
+            font-size: 72px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-top: 60px;
+            text-shadow: 
+                0 0 15px #FFD700,
+                0 0 30px #FFD700,
+                0 0 50px #FFD700,
+                0 0 80px #FFD700;
+            animation: topTextGlow 3s infinite, topTextFloat 6s ease-in-out infinite;
+            text-align: center;
+            font-weight: 900;
+        }
+        
+        @keyframes topTextGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 15px #FFD700,
+                    0 0 30px #FFD700,
+                    0 0 50px #FFD700,
+                    0 0 80px #FFD700;
+            }
+            50% {
+                text-shadow: 
+                    0 0 25px #FFD700,
+                    0 0 50px #FFD700,
+                    0 0 80px #FFD700,
+                    0 0 120px #FFD700;
+            }
+        }
+        
+        @keyframes topTextFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .eye-wrapper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        svg {
+            width: 65vmin;
+            height: 65vmin;
+            max-width: 90%;
+            max-height: 90%;
+            filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.6));
+        }
+        
+        .bottom-text {
+            color: #FFD700;
+            font-size: 64px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+            text-align: center;
+            text-shadow: 
+                0 0 15px #FFD700,
+                0 0 30px #FFD700,
+                0 0 50px #FFD700,
+                0 0 80px #FFD700;
+            animation: bottomTextGlow 3s infinite, bottomTextFloat 6s ease-in-out infinite 0.3s;
+            line-height: 1.2;
+            font-weight: 900;
+        }
+        
+        @keyframes bottomTextGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 15px #FFD700,
+                    0 0 30px #FFD700,
+                    0 0 50px #FFD700,
+                    0 0 80px #FFD700;
+            }
+            50% {
+                text-shadow: 
+                    0 0 25px #FFD700,
+                    0 0 50px #FFD700,
+                    0 0 80px #FFD700,
+                    0 0 120px #FFD700;
+            }
+        }
+        
+        @keyframes bottomTextFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(15px); }
+        }
+        
+        .scan-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 215, 0, 0.015),
+                rgba(255, 215, 0, 0.015) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            animation: scan 8s linear infinite;
+            z-index: 2;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="scan-lines"></div>
+    
+    <div class="container">
+        <div class="top-text">Вас заметил</div>
+        
+        <div class="eye-wrapper">
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <style>
+                        .mainGlow {
+                            filter: drop-shadow(0 0 8px #FFD700) 
+                                    drop-shadow(0 0 20px #FFD700) 
+                                    drop-shadow(0 0 40px #FFD700)
+                                    drop-shadow(0 0 60px #FFD700);
+                        }
+
+                        .lidGlow {
+                            filter: drop-shadow(0 0 5px #FFD700) 
+                                    drop-shadow(0 0 12px #FFD700);
+                        }
+
+                        .ring1 { animation: spinSlow1 35s linear infinite; }
+                        .ring2 { animation: spinSlow2 45s linear infinite; }
+                        .ring3 { animation: spinSlow3 55s linear infinite; }
+
+                        @keyframes spinSlow1 {
+                            from { transform: rotate(0deg); transform-origin: 256px 256px; }
+                            to { transform: rotate(360deg); transform-origin: 256px 256px; }
+                        }
+
+                        @keyframes spinSlow2 {
+                            from { transform: rotate(360deg); transform-origin: 256px 256px; }
+                            to { transform: rotate(0deg); transform-origin: 256px 256px; }
+                        }
+
+                        @keyframes spinSlow3 {
+                            from { transform: rotate(0deg); transform-origin: 256px 256px; }
+                            to { transform: rotate(360deg); transform-origin: 256px 256px; }
+                        }
+
+                        .pupil {
+                            animation: pupilLook 12s infinite ease-in-out;
+                        }
+
+                        @keyframes pupilLook {
+                            0% { transform: translate(0, 0); }
+                            25% { transform: translate(8px, -6px); }
+                            50% { transform: translate(-8px, 8px); }
+                            75% { transform: translate(6px, -4px); }
+                            100% { transform: translate(0, 0); }
+                        }
+                    </style>
+
+                    <radialGradient id="irisGradient">
+                        <stop offset="0%" stop-color="#fff8dc"/>
+                        <stop offset="40%" stop-color="#FFD700"/>
+                        <stop offset="80%" stop-color="#DAA520"/>
+                        <stop offset="100%" stop-color="#8B7500"/>
+                    </radialGradient>
+
+                    <radialGradient id="pupilGradient">
+                        <stop offset="0%" stop-color="#1a1a1a"/>
+                        <stop offset="100%" stop-color="#000000"/>
+                    </radialGradient>
+
+                    <filter id="innerGlow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Энергетические кольца -->
+                <g class="mainGlow">
+                    <circle class="ring1" cx="256" cy="256" r="220" stroke="#FFD700" stroke-width="4" fill="none" opacity="0.8"/>
+                    <circle class="ring2" cx="256" cy="256" r="195" stroke="#FFD700" stroke-width="3" fill="none" opacity="0.7"/>
+                    <circle class="ring3" cx="256" cy="256" r="170" stroke="#FFD700" stroke-width="2" fill="none" opacity="0.6"/>
+                </g>
+
+                <!-- Основная форма глаза -->
+                <g class="mainGlow">
+                    <path d="M 80 256 Q 256 130 432 256 Q 256 382 80 256 Z"
+                          stroke="#FFD700"
+                          stroke-width="12"
+                          fill="none"
+                          stroke-linejoin="round"/>
+                </g>
+
+                <!-- Внутренняя часть глаза с градиентом -->
+                <g>
+                    <!-- Фоновый слой для глубины -->
+                    <ellipse cx="256" cy="256" rx="100" ry="95" fill="#1a1400" opacity="0.5"/>
+                    
+                    <!-- Белок глаза -->
+                    <ellipse cx="256" cy="256" rx="95" ry="85" fill="#0a0a0a" opacity="0.3"/>
+
+                    <!-- Радужка с внутренним свечением -->
+                    <circle cx="256" cy="256" r="80" fill="url(#irisGradient)" class="mainGlow"/>
+
+                    <!-- Внутренние текстурные кольца -->
+                    <circle cx="256" cy="256" r="80" stroke="#DAA520" stroke-width="1" fill="none" opacity="0.4"/>
+                    <circle cx="256" cy="256" r="70" stroke="#DAA520" stroke-width="0.5" fill="none" opacity="0.3"/>
+                    <circle cx="256" cy="256" r="60" stroke="#FFD700" stroke-width="0.5" fill="none" opacity="0.2"/>
+
+                    <!-- Зрачок с эффектом -->
+                    <circle class="pupil" cx="256" cy="256" r="38" fill="url(#pupilGradient)" class="mainGlow"/>
+                    
+                    <!-- Внутренняя глубина зрачка -->
+                    <circle cx="256" cy="256" r="35" fill="black" opacity="0.8"/>
+                    <circle cx="256" cy="256" r="32" fill="black" opacity="0.5"/>
+
+                    <!-- Основной блик света -->
+                    <circle cx="280" cy="235" r="16" fill="white" opacity="0.9" class="mainGlow" filter="url(#innerGlow)"/>
+                    
+                    <!-- Вторичный блик -->
+                    <circle cx="280" cy="235" r="12" fill="white" opacity="0.7"/>
+                    
+                    <!-- Третичный блик для реалистичности -->
+                    <circle cx="270" cy="245" r="8" fill="white" opacity="0.5"/>
+                    
+                    <!-- Маленькие отражения -->
+                    <circle cx="240" cy="225" r="5" fill="white" opacity="0.4"/>
+                </g>
+
+                <!-- Верхнее веко -->
+                <path d="M 80 256 Q 256 130 432 256"
+                      stroke="#FFD700"
+                      stroke-width="35"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      opacity="0.55"
+                      class="lidGlow"/>
+
+                <!-- Нижнее веко -->
+                <path d="M 80 256 Q 256 382 432 256"
+                      stroke="#FFD700"
+                      stroke-width="35"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      opacity="0.55"
+                      class="lidGlow"/>
+            </svg>
+        </div>
+        
+        <div class="bottom-text">шоколадный глаз<br>отчима</div>
+    </div>
+</body>
+</html>
